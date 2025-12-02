@@ -1,0 +1,12 @@
+<div class="bg-gray-900 min-h-screen p-6">
+  <h2 class="text-2xl font-bold mb-6 text-gray-200">Colección</h2>
+
+  <app-collection-filter [form]="form" [categories]="filteredCategories()"></app-collection-filter>
+
+  <hr class="my-6 border-gray-700">
+
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    <app-collection-item *ngFor="let item of filteredItems(); trackBy: trackById" [item]="item"
+      [profileId]="profileId()"></app-collection-item>
+  </div>
+</div>

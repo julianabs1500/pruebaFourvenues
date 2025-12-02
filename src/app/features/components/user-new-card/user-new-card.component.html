@@ -1,0 +1,5 @@
+<div class="cursor-pointer bg-gray-800 rounded-xl p-3 flex flex-col items-center hover:bg-gray-700 transition"
+    (click)="select.emit(character)">
+    <img [src]="character.image" class="w-24 h-24 rounded-full mb-2">
+    <p class="text-sm font-medium text-white">{{ character.name }}</p>
+</div>

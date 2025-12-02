@@ -1,0 +1,5 @@
+<div class="flex flex-col items-center cursor-pointer group" (click)="select.emit(profile)">
+  <img [src]="profile.image"
+    class="w-20 h-20 md:w-24 md:h-24 rounded-full border-2 border-transparent group-hover:border-white transition">
+  <p class="text-white mt-2 text-sm md:text-base">{{ profile.name }}</p>
+</div>

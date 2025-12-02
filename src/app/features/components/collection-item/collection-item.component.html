@@ -1,0 +1,30 @@
+<div class="p-4 rounded-xl bg-gray-800 border border-gray-700 shadow hover:shadow-lg transition duration-200">
+
+  <div class="flex justify-center items-center my-2">
+    <img class="max-h-36" [src]="item().image" alt="" (error)="onImageError($event)">
+  </div>
+
+  <p class="text-sm text-gray-400 capitalize text-center">{{ item().type }}</p>
+  <p class=" text-white capitalize text-center">{{ item().name }}</p>
+  <div class="flex flex-wrap gap-2 mt-2 justify-center">
+    <span *ngFor="let c of item().categories"
+      class="text-xs px-2 py-1 rounded-full bg-blue-700/30 text-blue-300 border border-blue-600">
+      {{ c }}
+    </span>
+  </div>
+
+<div class="flex flex-col sm:flex-row gap-3 mt-4 justify-center">
+  <button
+    (click)="toggleCompleted()"
+    class="px-3 py-1 rounded-lg bg-green-700/40 text-green-300 border border-green-600 hover:bg-green-700/60 transition">
+    ✔ Completado
+  </button>
+
+  <button
+    (click)="toggleFavorite()"
+    class="px-3 py-1 rounded-lg bg-yellow-700/40 text-yellow-300 border border-yellow-600 hover:bg-yellow-700/60 transition">
+    ★ Favorito
+  </button>
+</div>
+
+</div>

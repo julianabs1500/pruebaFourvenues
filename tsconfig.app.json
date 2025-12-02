@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "target": "es2020",
+    "skipLibCheck": true,
+    "strict": true,
+    "esModuleInterop": true
+  },
+  "files": ["src/main.ts"],
+  "include": ["src/**/*.ts"]
+}

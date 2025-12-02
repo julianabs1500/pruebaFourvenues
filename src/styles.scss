@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+// Core theme necesario para Angular Material
+@include mat.core();
+
+:root {
+  --mat-sys-color-primary: mat.$azure-palette;
+  --mat-sys-color-tertiary: mat.$blue-palette;
+  --mat-sys-typography-body: Roboto, "Helvetica Neue", sans-serif;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--mat-sys-typography-body);
+  background-color: var(--mat-sys-surface, #fff);
+  color: var(--mat-sys-on-surface, #000);
+}
+
+
+
+.mat-mdc-dialog-container .mdc-dialog__surface{
+  background-color: transparent !important;
+}

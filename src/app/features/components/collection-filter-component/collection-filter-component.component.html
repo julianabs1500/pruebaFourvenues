@@ -1,0 +1,57 @@
+<form [formGroup]="form" class="space-y-4 p-4 rounded-xl bg-gray-800 border border-gray-700 shadow-md">
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium mb-1 text-gray-300">Type</label>
+      <select formControlName="type"
+        class="w-full p-2 rounded-lg bg-gray-700 border border-gray-600 text-gray-200 focus:ring-2 focus:ring-blue-500">
+        <option value="all">Todos</option>
+        <option value="movie">Películas</option>
+        <option value="game">Juegos</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1 text-gray-300">Search</label>
+      <input formControlName="query" type="text"
+        class="w-full p-2 rounded-lg bg-gray-700 border border-gray-600 text-gray-200 placeholder-gray-400 focus:ring-2 focus:ring-blue-500"
+        placeholder="Rick, Interestelar, Mario...">
+    </div>
+
+
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-4">
+    <label class="flex items-center gap-2 text-gray-300">
+      <input type="checkbox" formControlName="onlyCompleted" class="w-4 h-4 rounded border-gray-500 bg-gray-700">
+      Only Completed
+    </label>
+
+    <label class="flex items-center gap-2 text-gray-300">
+      <input type="checkbox" formControlName="onlyFavorites" class="w-4 h-4 rounded border-gray-500 bg-gray-700">
+      Only Favorites
+    </label>
+  </div>
+  <label class="block text-sm font-medium mb-1 text-gray-300">Categories</label>
+  <div class="block md:hidden">
+    <select multiple formControlName="categories" class="w-full p-2 rounded-lg bg-gray-700 border border-gray-600 text-gray-200 
+                 focus:ring-2 focus:ring-blue-500 h-28">
+      <option *ngFor="let c of categories" [value]="c">
+        {{ c }}
+      </option>
+    </select>
+  </div>
+
+
+  <div class="hidden md:grid grid-cols-5 lg:grid-cols-5 gap-2">
+    <label *ngFor="let c of categories" class="flex items-center gap-2 text-gray-300 bg-gray-700 
+    border border-gray-600 p-2 rounded-lg cursor-pointer hover:bg-gray-600 transition">
+
+      <input type="checkbox" [value]="c" (change)="toggleCategory($event)"
+        [checked]="form.value.categories?.includes(c)" class="w-4 h-4 rounded border-gray-500 bg-gray-800">
+
+      <span>{{ c }}</span>
+    </label>
+  </div>
+
+</form>
